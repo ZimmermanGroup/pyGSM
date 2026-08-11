@@ -41,8 +41,11 @@ jobs:
         run: |
           uv pip install --system pytest pytest-cov ase "${{ matrix.numpy }}" scipy networkx six matplotlib
           uv pip install --system --no-deps -e .
-          # optional: xtb-python (MECP test); the test is skipped without it
-          uv pip install --system --no-deps xtb || echo "xtb-python unavailable, MECP test will be skipped"
+          # GFN-xTB backend for the MECP test. tblite has wheels for every Python in the matrix,
+          # so a failure here should fail the job, not silently skip the chemistry.
+          uv pip install --system tblite "${{ matrix.numpy }}"
+          # optional: xtb-python (old backend); that test case is skipped without it
+          uv pip install --system --no-deps xtb || echo "xtb-python unavailable, xTB_lot case will be skipped"
 
       - name: Run tests
         # conda setup requires this special shell
