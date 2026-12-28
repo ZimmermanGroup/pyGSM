@@ -27,6 +27,7 @@ jobs:
           - {python-version: "3.12", numpy: "numpy<2"}
           - {python-version: "3.12", numpy: "numpy>=2.4"}
           - {python-version: "3.13", numpy: "numpy>=2.4"}
+          - {python-version: "3.14", numpy: "numpy>=2.4"}
 
     steps:
       - uses: actions/checkout@v4
