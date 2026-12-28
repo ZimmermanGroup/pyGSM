@@ -11,6 +11,8 @@ Reaction path and photochemistry tool
 ## Documentation
 See https://zimmermangroup.github.io/pyGSM/
 
+The hosted documentation was last built in March 2021 and does not cover installation or the current backends. For installing and a first run, use this README.
+
 
 ## Install instructions
 pyGSM can be installed by setting up a python environment (e.g. venv, conda), cloning the GitHub repository, and installing with pip. From the root directory in the git repository, this would look like:
