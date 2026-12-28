@@ -17,3 +17,23 @@ pyGSM can be installed by setting up a python environment (e.g. venv, conda), cl
 ```
 pip install -e .
 ```
+pyGSM is not on PyPI (the `pygsm` package there is unrelated). To install without cloning, point pip at this repository:
+```
+pip install "pyGSM @ git+https://github.com/ZimmermanGroup/pyGSM.git"
+```
+
+### Electronic structure backends
+The commands above install pyGSM without an electronic structure package. Q-Chem, ORCA, Molpro, TeraChem, BAGEL and the others listed under `gsm -h` are external programs that you install separately. Two GFN-xTB backends can be installed with pip as optional extras:
+
+| Extra | `-package` | Notes |
+|---|---|---|
+| `pyGSM[tblite]` | `tblite_lot` | Recommended. Uses [tblite](https://github.com/tblite/tblite), which has wheels for Python 3.10 to 3.14. |
+| `pyGSM[xtb]` | `xTB_lot` | Uses xtb-python, which has had no release since 2022 and has wheels only up to Python 3.11. |
+
+For example:
+```
+pip install -e ".[tblite]"
+```
+
+### pixi
+With [pixi](https://pixi.sh), `pixi install` creates an environment with pyGSM and the tblite backend, and `pixi run -e test test` runs the tests.
