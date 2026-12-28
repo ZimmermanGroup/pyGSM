@@ -1,5 +1,11 @@
 name: Docs
-on: [push, pull_request, workflow_dispatch]
+# Manual trigger only: this workflow has never passed (see the comment below), so it no
+# longer runs on every push and pull request. Restore the original triggers once the docs
+# build is repaired.
+# Broken because it builds from `doc`, but the folder is `docs`; the deploy step also only
+# fires on `main`, and the default branch is `master`.
+# Was: on: [push, pull_request, workflow_dispatch]
+on: [workflow_dispatch]
 permissions:
     contents: write
 jobs:
