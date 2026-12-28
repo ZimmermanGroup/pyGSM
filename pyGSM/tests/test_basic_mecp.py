@@ -2,7 +2,9 @@ from pathlib import Path
 
 import pytest
 
-xtb = pytest.importorskip("xtb.interface")  # xtb-python: conda-forge only for Python >= 3.12
+# xtb-python has no PyPI wheels for Python >= 3.12, and its 22.1 wheel fails to load on recent
+# glibc ("cannot enable executable stack"), which is an ImportError but not a ModuleNotFoundError.
+xtb = pytest.importorskip("xtb.interface", exc_type=ImportError)
 
 from pyGSM.coordinate_systems.delocalized_coordinates import (
     DelocalizedInternalCoordinates,

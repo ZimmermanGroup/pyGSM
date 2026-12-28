@@ -39,7 +39,7 @@ jobs:
           curl -LsSf https://astral.sh/uv/install.sh | sh
       - name: Install dependencies
         run: |
-          uv pip install --system pytest pytest-cov ase "${{ matrix.numpy }}" scipy networkx six matplotlib typing-extensions cffi
+          uv pip install --system pytest pytest-cov ase "${{ matrix.numpy }}" scipy networkx six matplotlib
           uv pip install --system --no-deps -e .
           # optional: xtb-python (MECP test); the test is skipped without it
           uv pip install --system --no-deps xtb || echo "xtb-python unavailable, MECP test will be skipped"
