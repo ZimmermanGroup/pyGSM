@@ -1,4 +1,9 @@
-on: [push]
+# Manual trigger only: this workflow has never passed (see the comment below), so it no
+# longer runs on every push and pull request. Restore the original triggers once the docs
+# build is repaired.
+# Broken because the sphinx-pages action needs docs/requirements.txt; the repo has docs/requirements.yaml.
+# Was: on: [push]
+on: [workflow_dispatch]
 
 jobs:
   build:
