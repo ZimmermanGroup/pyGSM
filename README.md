@@ -57,7 +57,7 @@ The end of `gsm.log` reports the result. `TS energy` (the barrier) and `Delta E`
  min reactant node: 0 min product node 10 TS node is 5
  Delta E is -68.2147
 ```
-The TS energy can differ by about 0.1 kcal/mol from run to run. The main output files are:
+With several threads the TS energy can differ by a few tenths of a kcal/mol from run to run (8.40 to 8.61 in our runs); with `OMP_NUM_THREADS=1` the run is reproducible. The main output files are:
 
 | File | Contents |
 |---|---|
