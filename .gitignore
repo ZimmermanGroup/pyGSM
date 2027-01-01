@@ -114,3 +114,5 @@ ENV/
 scratch/
 lot_jobs_*.txt
 opt_*.xyz
+gsm_runs/
+.ipynb_checkpoints/
