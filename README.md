@@ -57,7 +57,7 @@ The end of `gsm.log` reports the result. `TS energy` (the barrier) and `Delta E`
  min reactant node: 0 min product node 10 TS node is 5
  Delta E is -68.2147
 ```
-The TS energy depends on the computer and on the number of threads, because the string is converged only to a tolerance: we have seen values from 7.6 to 8.6 kcal/mol. With `OMP_NUM_THREADS=1` the run repeats exactly on a given computer, and for a molecule this small it is also faster. The reaction energy is the same everywhere. The main output files are:
+The TS energy depends on the computer and on the number of threads, because the string is converged only to a tolerance: we have seen values from 7.6 to 8.6 kcal/mol. With `OMP_NUM_THREADS=1` the run repeats exactly on a given computer, and for a molecule this small it is also faster. `Delta E` stays within about 0.05 kcal/mol. The main output files are:
 
 | File | Contents |
 |---|---|
