@@ -50,14 +50,14 @@ cd diels_alder_run
 cp ../pyGSM/data/diels_alder.xyz .
 gsm -mode DE_GSM -xyzfile diels_alder.xyz -package tblite_lot -ID 0 > gsm.log 2>&1
 ```
-The end of `gsm.log` reports the result. `TS energy` (the barrier) and `Delta E` (the reaction energy) are in kcal/mol relative to the reactant:
+The end of `gsm.log` reports the result. `TS energy` (the barrier) and `Delta E` (the reaction energy) are in kcal/mol relative to the lowest-energy node on the reactant side of the string, which is normally the reactant itself:
 ```
  TS energy: 8.4032
  absolute energy TS node -11175.5213
  min reactant node: 0 min product node 10 TS node is 5
  Delta E is -68.2147
 ```
-With several threads the TS energy can differ by a few tenths of a kcal/mol from run to run (8.40 to 8.61 in our runs); with `OMP_NUM_THREADS=1` the run is reproducible. The main output files are:
+The TS energy depends on the computer and on the number of threads, because the string is converged only to a tolerance: we have seen values from 7.6 to 8.6 kcal/mol. With `OMP_NUM_THREADS=1` the run repeats exactly on a given computer, and for a molecule this small it is also faster. The reaction energy is the same everywhere. The main output files are:
 
 | File | Contents |
 |---|---|
@@ -66,3 +66,8 @@ With several threads the TS energy can differ by a few tenths of a kcal/mol from
 | `0000_string.png` | plot of the energy along the string |
 
 GSM prints errors raised during the string optimization and carries on, so check `gsm.log` for `Traceback` before trusting a result.
+
+GFN2-xTB puts this barrier far below the experimental activation energy of about 27.5 kcal/mol, so treat the example as a check that the code runs, not as a prediction (see [issue 77](https://github.com/ZimmermanGroup/pyGSM/issues/77)).
+
+### As a notebook
+[notebooks/gsm_diels_alder.ipynb](notebooks/gsm_diels_alder.ipynb) runs the same example step by step, with the energy profile plotted and the transition state shown in 3D. It is written for teaching and installs what it needs in its first cell, so it can be uploaded on its own to a JupyterLab session, for example on [ChemCompute](https://chemcompute.org).
